@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Constance OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="extension-rail" aria-label="Dashboard extensions">
+        <div class="brand-mark" aria-label="Constance OS">C</div>
+        <nav class="extension-nav" aria-label="Extensions">
+          <button class="extension-button active" type="button" aria-label="Today" title="Today">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          </button>
+          <button class="extension-button" type="button" aria-label="Signals" title="Signals">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5c2.6-5.2 5.3-5.2 8 0s5.4 5.2 8 0"/><path d="M4 18c2.6-5.2 5.3-5.2 8 0s5.4 5.2 8 0"/><path d="M4 9c2.6-5.2 5.3-5.2 8 0s5.4 5.2 8 0"/></svg>
+          </button>
+          <button class="extension-button" type="button" aria-label="Memory" title="Memory">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h8l3 3v13H7z"/><path d="M15 4v4h4"/><path d="M10 12h6M10 16h4"/></svg>
+          </button>
+          <button class="extension-button" type="button" aria-label="Projects" title="Projects">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v5H4zM13 6h7v5h-7zM4 13h7v5H4zM13 13h7v5h-7z"/></svg>
+          </button>
+          <button class="extension-button" type="button" aria-label="Finance" title="Finance">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5"/><path d="M5 19h15"/><path d="M8 16v-4M12 16V8M16 16v-6"/><path d="M8 7h8"/></svg>
+          </button>
+          <button class="extension-button" type="button" aria-label="Marketing" title="Marketing">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h4l9-6v12l-9-6H4z"/><path d="M8 14v5"/><path d="M19 10.5c1 .7 1.5 1.5 1.5 2.5s-.5 1.8-1.5 2.5"/></svg>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="morning-header">
+          <div>
+            <p class="eyebrow">Saturday, April 25</p>
+            <h1>Good morning, Alex.</h1>
+            <p class="morning-note">Yesterday you closed the token audit, clarified Mission Control’s heartbeat, and moved Constance OS from moodboard to working surface.</p>
+          </div>
+          <button class="primary-action" type="button">Plan the day</button>
+        </header>
+
+        <section class="day-orbit" aria-label="Today clock">
+          <div class="orbit-copy">
+            <p class="eyebrow">Today’s Clock</p>
+            <h2>What deserves your best energy today?</h2>
+            <p id="active-block-copy">Marketing Outreach is the current highest-leverage block: turn warm leads into booked creator conversations before the afternoon dip.</p>
+          </div>
+
+          <div class="arc-slot">
+            <div class="time-arc-container" id="timeArcContainer" aria-live="polite"></div>
+          </div>
+
+          <div class="clock-controls" id="clockControls" aria-label="Daily blocks"></div>
+        </section>
+
+        <section class="daily-grid" aria-label="Quest summary">
+          <article class="quest-score">
+            <p class="eyebrow">Quest Score</p>
+            <strong>72</strong>
+            <span>+18 from yesterday</span>
+          </article>
+
+          <article class="quest-log">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Quest Log</p>
+                <h3>What needs to happen today</h3>
+              </div>
+              <span class="status-pill sun">In Motion</span>
+            </div>
+            <div id="questList" class="quest-list"></div>
+          </article>
+        </section>
+
+        <section class="score-board" aria-label="Constance score breakdown">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Constance Score</p>
+              <h3>Strong momentum. You’re building consistently, and it’s compounding.</h3>
+            </div>
+            <span class="status-pill sun">83 Overall</span>
+          </div>
+          <div class="score-grid" id="scoreGrid"></div>
+          <div class="score-detail" id="scoreDetail" hidden></div>
+        </section>
+
+        <section class="customer-states" aria-label="Kathare customer states">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SBO Layer</p>
+              <h3>Katharē Customer States</h3>
+            </div>
+            <button class="text-button" id="toggleStateDetail" type="button">Drill down</button>
+          </div>
+          <div class="state-bar" id="stateBar" role="button" tabindex="0" aria-label="Open customer state drill-down"></div>
+          <div class="state-summary">
+            <div>
+              <span class="mono">Key transition</span>
+              <strong>First-buy → Repeat: 24%</strong>
+              <div class="progress-track"><span style="width:80%"></span></div>
+              <small>Target: 30%</small>
+            </div>
+            <ul>
+              <li>47 customers transitioned yesterday</li>
+              <li>12 moved First-buy → Repeat</li>
+              <li>4 moved Repeat → Dormant</li>
+            </ul>
+          </div>
+          <div class="state-detail" id="stateDetail" hidden></div>
+        </section>
+
+        <section class="decision-queue" aria-label="Decisions pending">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Decisions Pending</p>
+              <h3>Two strategic decisions are ready when you are.</h3>
+            </div>
+            <span class="status-pill urgent">Ready When You Are</span>
+          </div>
+          <div id="decisionQueue" class="decision-list"></div>
+        </section>
+
+        <section class="agent-board" aria-label="Agent coordination">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Agent Coordination</p>
+              <h3>Your team is moving the system with you.</h3>
+            </div>
+            <span class="status-pill open">Your Team</span>
+          </div>
+          <div class="agent-grid" id="agentGrid"></div>
+          <div class="agent-detail" id="agentDetail" hidden></div>
+        </section>
+
+        <section class="planning-panel" aria-label="SBO planning">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Planning</p>
+              <h3>Protect your energy for what truly moves the business forward.</h3>
+            </div>
+            <div class="view-tabs" id="viewTabs"></div>
+          </div>
+          <div id="planningContent" class="planning-content"></div>
+        </section>
+
+        <section class="yesterday-strip" aria-label="Yesterday summary">
+          <div>
+            <p class="eyebrow">Yesterday’s Win</p>
+            <h3>Mission Control got cheaper without getting less alive.</h3>
+          </div>
+          <p>This is exactly the kind of breakthrough that matters: you took something complex and made it both simpler and more powerful. That’s rare skill. Celebrate it.</p>
+        </section>
+      </main>
+
+    </div>
+
+    <button class="chat-fab" id="chatFab" type="button" aria-label="Open Constance chat" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+
+    <aside class="agent-chat is-hidden" id="agentChat" aria-label="Agent chat" aria-hidden="true">
+      <header class="chat-header">
+        <div>
+          <p class="eyebrow">Agent</p>
+          <h2>Constance</h2>
+        </div>
+        <span class="presence-dot" aria-label="Online"></span>
+      </header>
+
+      <div class="chat-thread" id="chatThread"></div>
+    </aside>
+
+    <script src="src/app.js"></script>
+  </body>
+</html>
